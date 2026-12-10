@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "SpectralAlertViewer"
+version = "1.1.0"
+description = "Screen MS/MS spectra against spectral alerts (MS/MS patterns of toxicologically relevant substructures)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "matchms>=0.27",
+    "matplotlib>=3.8",
+    "numba>=0.59",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "rdkit>=2024.3.5",
+    "streamlit>=1.47",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+# only needed for the analysis notebooks that use MS2LDA directly;
+# spec2vec 0.8 (required by MS2LDA 2.0) imports matchms.Spikes, removed in matchms 0.33
+ms2lda = ["MS2LDA>=2.0.1", "matchms<0.33"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+    "SpectralAlertViewer*",
+]
