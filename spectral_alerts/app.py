@@ -1,10 +1,10 @@
 """
 Spectral Alerts Viewer (Streamlit UI).
 
-Run with:   streamlit run SpectralAlertViewer/spectral_alerts.py
+Run with:   streamlit run spectral_alerts/app.py
 
-The screening itself lives in SpectralAlertViewer/screening.py and can be used
-without this UI (`from SpectralAlertViewer import load_alerts, screen_spectra`).
+The screening itself lives in spectral_alerts/screening.py and can be used
+without this UI (`from spectral_alerts import load_alerts, screen_spectra`).
 """
 import base64
 import glob
@@ -25,12 +25,12 @@ from rdkit import Chem
 from rdkit.Chem import Draw
 
 try:
-    from SpectralAlertViewer.alerts import load_alerts
-    from SpectralAlertViewer.screening import alert_smiles, screen_spectra
+    from spectral_alerts.alerts import load_alerts
+    from spectral_alerts.screening import alert_smiles, screen_spectra
 except ImportError:  # package not installed: import it from the repository folder
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    from SpectralAlertViewer.alerts import load_alerts
-    from SpectralAlertViewer.screening import alert_smiles, screen_spectra
+    from spectral_alerts.alerts import load_alerts
+    from spectral_alerts.screening import alert_smiles, screen_spectra
 
 FRAG_TOL = 0.0   # m/z tolerance for fragments (after rounding to 2 decimals)
 LOSS_TOL = 0.0   # m/z tolerance for neutral losses
@@ -203,7 +203,7 @@ def spectrum_match_uri(sample, alert, tol=FRAG_TOL):
 
 
 # ----------------------------------------------------------------------------
-# Screening (logic in SpectralAlertViewer/screening.py)
+# Screening (logic in spectral_alerts/screening.py)
 # ----------------------------------------------------------------------------
 def screen(query_spectra, ref_spectra, n_workers, make_plots):
     hits = screen_spectra(

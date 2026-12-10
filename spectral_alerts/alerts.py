@@ -44,7 +44,7 @@ class SpectralAlert:
     Behaves like a matchms spectrum for screening (`.peaks`, `.losses`, `.get`,
     `.set`, `.metadata`); unlike a matchms Spectrum the losses are stored, not
     computed from a precursor m/z. MS2LDA `Mass2Motif` objects can be used
-    interchangeably with this class everywhere in SpectralAlertViewer.
+    interchangeably with this class everywhere in spectral_alerts.
     """
 
     def __init__(self, frag_mz, loss_mz=(), frag_intensities=None, loss_intensities=None, metadata=None):

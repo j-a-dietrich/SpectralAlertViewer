@@ -1,11 +1,11 @@
 ---
 name: spectral-alerts
-description: Screen MS/MS (MS2) spectra against Spectral Alerts, fragmentation patterns linked to pesticide and contaminant substructures, with the SpectralAlertViewer package. Use whenever the user has MS/MS spectra or a peak list (pasted m/z values, MGF, mzML, matchms JSON, Thermo RAW) and pesticides, agrochemicals, residues, food or environmental contaminants, or nontarget/suspect screening are of interest, even if they don't mention "Spectral Alerts", e.g. "does this fragmentation pattern look like a pesticide?". Also use to screen a dataset for any MS/MS pattern (for example one mined with EvoSub). Not for MS1-only data.
+description: Screen MS/MS (MS2) spectra against Spectral Alerts, fragmentation patterns linked to pesticide and contaminant substructures, with the spectral_alerts Python package (pip name SpectralAlertViewer). Use whenever the user has MS/MS spectra or a peak list (pasted m/z values, MGF, mzML, matchms JSON, Thermo RAW) and pesticides, agrochemicals, residues, food or environmental contaminants, or nontarget/suspect screening are of interest, even if they don't mention "Spectral Alerts", e.g. "does this fragmentation pattern look like a pesticide?". Also use to screen a dataset for any MS/MS pattern (for example one mined with EvoSub). Not for MS1-only data.
 ---
 
 # Spectral Alerts screening
 
-Source: https://github.com/j-a-dietrich/Spectral-Alerts (Apache-2.0). The 49 alerts in `spectral_alerts.json` were mined with MS2LDA 2.0. Each is a small set of fragment m/z values, sometimes with neutral losses, linked to a substructure.
+Source: https://github.com/j-a-dietrich/SpectralAlertViewer (Apache-2.0). The 49 alerts in `spectral_alerts.json` were mined with MS2LDA 2.0. Each is a small set of fragment m/z values, sometimes with neutral losses, linked to a substructure.
 
 A hit is a **prioritization flag for a substructure**. It is not a compound identification, a concentration, or evidence of toxicity.
 
@@ -22,25 +22,27 @@ If precursor or polarity is unknown, ask, or run anyway and state the limitation
 Check first whether it is installed (it is in the shared MEDUSA environment):
 
 ```bash
-python -c "import SpectralAlertViewer"
+python -c "from spectral_alerts import load_alerts"
 ```
 
 Otherwise:
 
 ```bash
-git clone https://github.com/j-a-dietrich/Spectral-Alerts.git
-pip install -e Spectral-Alerts
+git clone https://github.com/j-a-dietrich/SpectralAlertViewer.git
+pip install ./SpectralAlertViewer
 ```
 
-The alerts file is `Spectral-Alerts/spectral_alerts.json`.
+The pip distribution is `SpectralAlertViewer`; the import name is `spectral_alerts`. `pip install -e ./SpectralAlertViewer` works too.
+
+The alerts file is `SpectralAlertViewer/spectral_alerts.json` (in the repository root, next to the package folder).
 
 ## Run
 
 ```python
 from matchms.importing import load_from_mgf      # load_from_mzml / load_from_json for other formats
-from SpectralAlertViewer import load_alerts, screen_spectra, subset_match
+from spectral_alerts import load_alerts, screen_spectra, subset_match
 
-alerts = load_alerts("Spectral-Alerts/spectral_alerts.json")
+alerts = load_alerts("SpectralAlertViewer/spectral_alerts.json")
 spectra = list(load_from_mgf("sample.mgf"))
 
 hits = screen_spectra(alerts, spectra)            # pandas DataFrame, one row per (spectrum, alert) hit
@@ -64,7 +66,7 @@ hits.to_csv("matches.csv", index=False)
   ```
 - **Thermo RAW:** convert to mzML first with [ThermoRawFileParser](https://github.com/compomics/ThermoRawFileParser).
 - **Own patterns** (e.g. from EvoSub): build them with `alert_from_motif(motif, name, smiles)` or `SpectralAlert(frag_mz, loss_mz, metadata=...)`, and store them with `save_alerts(alerts, "my_alerts.json")` (same format, readable by MS2LDA).
-- **Interactive viewer** (only if the user wants a GUI): `streamlit run Spectral-Alerts/SpectralAlertViewer/spectral_alerts.py`, then upload `spectral_alerts.json` and the spectra.
+- **Interactive viewer** (only if the user wants a GUI): `streamlit run SpectralAlertViewer/spectral_alerts/app.py`, then upload `spectral_alerts.json` and the spectra.
 - **No Python packages available:** `scripts/screen_mgf.py` in this skill folder applies the same rule to an MGF file with only numpy: `python scripts/screen_mgf.py sample.mgf --alerts spectral_alerts.json > matches.csv`.
 
 ## Matching rule

@@ -7,7 +7,7 @@ losses are present in the spectrum, after rounding both sides to `decimals`
 not used. Spectrum losses are computed by matchms from the precursor m/z.
 
     from matchms.importing import load_from_mgf
-    from SpectralAlertViewer import load_alerts, screen_spectra
+    from spectral_alerts import load_alerts, screen_spectra
 
     alerts = load_alerts("spectral_alerts.json")
     spectra = list(load_from_mgf("sample.mgf"))

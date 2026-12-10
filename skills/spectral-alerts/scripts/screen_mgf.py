@@ -1,5 +1,5 @@
 """Screen an MGF file against spectral alerts with numpy only (fallback when the
-SpectralAlertViewer package cannot be installed). Same rule as the package: all
+spectral_alerts package (pip: SpectralAlertViewer) cannot be installed). Same rule as the package: all
 alert fragments and losses must be present after rounding both sides to 2 decimals.
 
 usage: python screen_mgf.py sample.mgf --alerts spectral_alerts.json [--tol 0.0] > matches.csv

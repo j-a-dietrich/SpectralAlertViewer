@@ -27,10 +27,10 @@ Our initial focus was pesticides, but the workflow can be extended to other comp
 Clone the repository, install it and launch the app with Streamlit:
 
 ```bash
-git clone https://github.com/j-a-dietrich/Spectral-Alerts.git
-cd Spectral-Alerts
+git clone https://github.com/j-a-dietrich/SpectralAlertViewer.git
+cd SpectralAlertViewer
 pip install -e .
-streamlit run SpectralAlertViewer/spectral_alerts.py
+streamlit run spectral_alerts/app.py
 ```
 
 Your browser will open automatically 🌐
@@ -39,9 +39,11 @@ Your browser will open automatically 🌐
 
 ### Screening from Python (no app)
 
+The pip distribution is called `SpectralAlertViewer`; the Python package you import is `spectral_alerts`.
+
 ```python
 from matchms.importing import load_from_mgf
-from SpectralAlertViewer import load_alerts, screen_spectra, subset_match
+from spectral_alerts import load_alerts, screen_spectra, subset_match
 
 alerts = load_alerts("spectral_alerts.json")
 spectra = list(load_from_mgf("sample.mgf"))     # needs precursor m/z for the losses

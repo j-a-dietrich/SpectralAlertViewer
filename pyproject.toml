@@ -27,5 +27,5 @@ ms2lda = ["MS2LDA>=2.0.1", "matchms<0.33"]
 [tool.setuptools.packages.find]
 where = ["."]
 include = [
-    "SpectralAlertViewer*",
+    "spectral_alerts*",
 ]
