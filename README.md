@@ -97,6 +97,4 @@ If you want to submit your spectral alerts mined with MS2LDA 2.0:
 
 ## 📚 Citation
 
-If you use Spectral Alerts in your research, please cite our work:
-
-coming soon
+If you our Spectral Alerts or the SpectralAlertViewer in your research, please cite our work: https://chemrxiv.org/doi/full/10.26434/chemrxiv.15000999/v1
